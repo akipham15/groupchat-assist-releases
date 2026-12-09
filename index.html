@@ -8,224 +8,120 @@
 <style>
   :root {
     --bg: #f6f7fb; --card: #ffffff; --text: #1d2330; --muted: #5b6475;
-    --line: #e2e6ef; --accent: #1a73e8; --accent-soft: #e8f0fe;
-    --warn-bg: #fff6e0; --warn-line: #f3c969; --code-bg: #eef1f6;
+    --line: #e2e6ef; --accent: #1a73e8; --accent-soft: #e8f0fe; --on-accent: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #15181e; --card: #1f232b; --text: #e8eaef; --muted: #a3abba;
-      --line: #333a46; --accent: #8ab4f8; --accent-soft: #233149;
-      --warn-bg: #3a3020; --warn-line: #8a6d2a; --code-bg: #2b313c;
+      --line: #333a46; --accent: #8ab4f8; --accent-soft: #233149; --on-accent: #15181e;
     }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 20px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
-  }
-  main { max-width: 900px; margin: 0 auto; padding: 28px 18px 60px; }
-  h1 { font-size: 34px; line-height: 1.25; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 22px 24px; margin: 0 0 18px; display: grid; grid-template-columns: 56px 1fr; gap: 6px 18px;
-  }
-  .card > .body { min-width: 0; }
-  .num {
-    width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff;
-    font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-  }
-  @media (prefers-color-scheme: dark) { .num { color: #15181e; } }
-  h2 { font-size: 25px; line-height: 1.3; margin: 8px 0 8px; }
-  p { margin: 8px 0; }
-  ul, ol { margin: 8px 0; padding-left: 26px; }
-  li { margin: 4px 0; }
-  .en { color: var(--muted); font-style: italic; }
-  b.ui { background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; font-weight: 600; white-space: nowrap; }
-  code, kbd {
-    font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; font-size: 0.92em;
-    background: var(--code-bg); border-radius: 6px; padding: 2px 7px; overflow-wrap: anywhere;
-  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+  header { text-align: center; margin-bottom: 28px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .dl { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+    font-weight: 700; font-size: 20px; padding: 14px 28px; border-radius: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; margin: 0 0 14px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; align-items: start; }
+  .num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+    font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 7px 0 2px; }
+  .step p { margin: 4px 0 0; color: var(--muted); }
+  b.ui { background: var(--accent-soft); color: var(--text); border-radius: 6px; padding: 1px 7px; font-weight: 600; white-space: nowrap; }
+  code, kbd { font-family: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; font-size: .9em;
+    background: var(--accent-soft); color: var(--text); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
   kbd { border: 1px solid var(--line); border-bottom-width: 3px; }
-  img.shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 12px 0 4px; }
-  details { margin: 10px 0 0; }
+  img.shot { grid-column: 2; display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; }
+  .en { grid-column: 2; font-size: 15px; }
+  details { margin-top: 6px; }
   summary { cursor: pointer; color: var(--accent); }
-  .note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 12px 16px; margin: 12px 0 0; }
-  .dl {
-    display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
-    padding: 12px 22px; border-radius: 12px; margin: 8px 0; overflow-wrap: anywhere;
-  }
-  @media (prefers-color-scheme: dark) { .dl { color: #15181e; } }
-  .trouble dt { font-weight: 700; margin-top: 14px; }
-  .trouble dd { margin: 4px 0 0 0; }
-  footer { color: var(--muted); font-size: 16px; margin-top: 30px; text-align: center; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; margin: 0 0 14px; }
+  .box > summary { font-weight: 700; color: var(--text); font-size: 19px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 2px; }
+  .flow span { background: var(--accent-soft); border-radius: 10px; padding: 6px 12px; }
+  .faq { margin: 10px 0 0; padding: 0; list-style: none; }
+  .faq li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .faq li:first-child { border-top: 0; }
+  .faq b { display: block; }
+  .faq span { color: var(--muted); }
+  footer { color: var(--muted); font-size: 14px; margin-top: 26px; text-align: center; }
   @media (max-width: 560px) {
-    body { font-size: 18px; }
-    .card { grid-template-columns: 1fr; padding: 18px; }
-    .num { width: 44px; height: 44px; font-size: 22px; }
+    .step { grid-template-columns: 1fr; }
+    img.shot, .en { grid-column: 1; }
   }
 </style>
 </head>
 <body>
 <main>
-  <h1>Cài tiện ích Groupchat Assist vào Chrome</h1>
-  <p class="sub">Phiên bản @VERSION@ · Làm lần lượt từng bước bên dưới, mất khoảng 3 phút.
-    Ảnh minh hoạ có ô đỏ và số tròn trùng với số bước.</p>
+  <header>
+    <h1>Cài Groupchat Assist</h1>
+    <p class="sub">Bản 0.6.8 · khoảng 3 phút</p>
+    <a class="dl" href="https://github.com/akipham15/groupchat-assist-releases/releases/latest/download/GroupchatAssist-Setup.zip">⬇ Tải bộ cài</a>
+  </header>
 
-  <section class="card">
+  <section class="step">
     <div class="num">1</div>
-    <div class="body">
-      <h2>Giải nén file zip</h2>
-      <p>Bấm <b>chuột phải</b> vào file <code>GroupchatAssist-Setup.zip</code> (hoặc <code>GroupchatAssist-Setup-@VERSION@.zip</code>)
-        → chọn <b class="ui">Giải nén tất cả…</b> <span class="en">(Extract All…)</span> → bấm <b class="ui">Giải nén</b> <span class="en">(Extract)</span>.</p>
-      <p>Mở thư mục vừa giải nén, vào thư mục <code>GroupchatAssist</code>.</p>
-      <div class="note">⚠️ Đừng bấm đúp vào file bên trong zip khi chưa giải nén — cách đó không cài được.</div>
-    </div>
+    <div><h2>Giải nén file zip</h2>
+      <p>Chuột phải vào file → <b class="ui">Giải nén tất cả…</b></p></div>
   </section>
 
-  <section class="card">
+  <section class="step">
     <div class="num">2</div>
-    <div class="body">
-      <h2>Bấm đúp vào <code>Cai dat.bat</code></h2>
-      <p>Một cửa sổ đen hiện lên và tự làm mọi việc:</p>
-      <ul>
-        <li>chép tiện ích vào thư mục cố định
-          <code>C:\Users\&lt;tên bạn&gt;\AppData\Local\GroupchatAssist\extension</code>;</li>
-        <li>copy sẵn đường dẫn đó (lát nữa chỉ cần bấm <kbd>Ctrl</kbd>+<kbd>V</kbd>);</li>
-        <li>mở trang hướng dẫn này và thử mở Chrome.</li>
-      </ul>
-      <p>Đọc xong thì bấm phím bất kỳ để đóng cửa sổ đen.</p>
-      <div class="note">Nếu Windows hiện <b>“Windows đã bảo vệ PC của bạn”</b> <span class="en">(Windows protected your PC)</span>:
-        bấm <b class="ui">Thông tin thêm</b> <span class="en">(More info)</span> → <b class="ui">Vẫn chạy</b> <span class="en">(Run anyway)</span>.
-        File chỉ chép thư mục, không cần quyền quản trị.</div>
-    </div>
+    <div><h2>Bấm đúp <code>Cai dat.bat</code></h2>
+      <p>Windows cảnh báo? <b class="ui">Thông tin thêm</b> → <b class="ui">Vẫn chạy</b></p></div>
   </section>
 
-  <section class="card">
+  <section class="step">
     <div class="num">3</div>
-    <div class="body">
-      <h2>Trong Chrome, mở trang <code>chrome://extensions</code></h2>
-      <p>Nếu Chrome chưa tự mở đúng trang: bấm vào ô địa chỉ ở trên cùng của Chrome, gõ
-        <code>chrome://extensions</code> rồi bấm <kbd>Enter</kbd>.</p>
-      <p>Hoặc: bấm nút ⋮ (góc trên bên phải) → <b class="ui">Tiện ích</b> → <b class="ui">Quản lý tiện ích</b>
-        <span class="en">(Extensions → Manage Extensions)</span>.</p>
-    </div>
+    <div><h2>Bật chế độ nhà phát triển</h2>
+      <p>Mở <code>chrome://extensions</code> → gạt công tắc ở góc phải</p></div>
+    <img class="shot" src="img/1-devmode-off-vi.png" alt="Công tắc Chế độ dành cho nhà phát triển ở góc trên bên phải">
+    <details class="en"><summary>Ảnh Chrome tiếng Anh</summary><img class="shot" src="img/1-devmode-off-en.png" alt="Developer mode switch at the top right"></details>
   </section>
 
-  <section class="card">
+  <section class="step">
     <div class="num">4</div>
-    <div class="body">
-      <h2>Bật “Chế độ dành cho nhà phát triển”</h2>
-      <p>Ở <b>góc trên bên phải</b>, gạt công tắc <b class="ui">Chế độ dành cho nhà phát triển</b>
-        <span class="en">(Developer mode)</span> sang bật (màu xanh).</p>
-      <img class="shot" src="img/1-devmode-off-vi.png" alt="Trang Tiện ích, ô đỏ quanh công tắc Chế độ dành cho nhà phát triển ở góc trên bên phải">
-      <details><summary>Chrome của bạn bằng tiếng Anh? Xem ảnh tiếng Anh</summary>
-        <img class="shot" src="img/1-devmode-off-en.png" alt="Extensions page, red box around the Developer mode switch at the top right">
-      </details>
-    </div>
+    <div><h2>Bấm <b class="ui">Tải tiện ích đã giải nén</b></h2>
+      <p>Nút ở góc trái, hiện ra sau bước 3</p></div>
+    <img class="shot" src="img/2-load-unpacked-vi.png" alt="Nút Tải tiện ích đã giải nén ở góc trên bên trái">
+    <details class="en"><summary>Ảnh Chrome tiếng Anh</summary><img class="shot" src="img/2-load-unpacked-en.png" alt="Load unpacked button at the top left"></details>
   </section>
 
-  <section class="card">
+  <section class="step">
     <div class="num">5</div>
-    <div class="body">
-      <h2>Bấm “Tải tiện ích đã giải nén”</h2>
-      <p>Sau khi bật, một hàng nút mới hiện ra ở <b>góc trên bên trái</b>. Bấm
-        <b class="ui">Tải tiện ích đã giải nén</b> <span class="en">(Load unpacked)</span>.</p>
-      <img class="shot" src="img/2-load-unpacked-vi.png" alt="Ô đỏ quanh nút Tải tiện ích đã giải nén ở góc trên bên trái">
-      <details><summary>Chrome tiếng Anh: xem ảnh</summary>
-        <img class="shot" src="img/2-load-unpacked-en.png" alt="Red box around the Load unpacked button at the top left">
-      </details>
-    </div>
+    <div><h2>Dán đường dẫn, chọn thư mục</h2>
+      <p>Bấm ô địa chỉ của hộp thoại → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Enter</kbd> → <b class="ui">Chọn thư mục</b></p></div>
   </section>
 
-  <section class="card">
+  <section class="step">
     <div class="num">6</div>
-    <div class="body">
-      <h2>Dán đường dẫn rồi bấm “Chọn thư mục”</h2>
-      <p>Một hộp chọn thư mục của Windows hiện ra:</p>
-      <ol>
-        <li>Bấm vào <b>ô địa chỉ ở trên cùng</b> của hộp này (dòng ghi tên thư mục, cạnh mũi tên ← →).</li>
-        <li>Bấm <kbd>Ctrl</kbd>+<kbd>V</kbd> để dán đường dẫn đã copy, rồi bấm <kbd>Enter</kbd>.
-          Bạn sẽ thấy bên trong có các file như <code>manifest.json</code>, <code>popup.html</code>.</li>
-        <li>Bấm nút <b class="ui">Chọn thư mục</b> <span class="en">(Select Folder)</span> ở góc dưới bên phải.</li>
-      </ol>
-      <p>Nếu dán không được (clipboard trống), gõ tay đường dẫn này vào ô địa chỉ:<br>
-        <code>%LOCALAPPDATA%\GroupchatAssist\extension</code></p>
-      <div class="note">Thư mục đúng phải tên là <code>extension</code> (bên trong có <code>manifest.json</code>).
-        Đừng chọn thư mục <code>GroupchatAssist</code> bên ngoài.</div>
-    </div>
+    <div><h2>Ghim và dùng</h2>
+      <p>🧩 → 📌 Groupchat Assist. Mở Zalo Web hoặc trang Nhóm Facebook → bấm biểu tượng <b>G</b></p></div>
+    <img class="shot" src="img/3-extension-loaded-vi.png" alt="Thẻ Groupchat Assist đã cài trong trang Tiện ích">
   </section>
 
-  <section class="card">
-    <div class="num">7</div>
-    <div class="body">
-      <h2>Ghim biểu tượng lên thanh công cụ</h2>
-      <p>Thẻ <b>Groupchat Assist</b> giờ hiện trong trang Tiện ích. Để dễ dùng:</p>
-      <ol>
-        <li>Bấm biểu tượng <b>mảnh ghép 🧩</b> <span class="en">(Extensions)</span> ở bên phải ô địa chỉ của Chrome.</li>
-        <li>Tìm <b>Groupchat Assist</b> trong danh sách, bấm biểu tượng <b>ghim 📌</b> <span class="en">(Pin)</span> bên cạnh.</li>
-      </ol>
-      <p>Biểu tượng chữ <b>G</b> sẽ luôn nằm trên thanh công cụ. Mở <b>Zalo Web</b> hoặc trang <b>Nhóm</b> trên Facebook
-        (<code>facebook.com/groups</code>) rồi bấm vào nó (hoặc phím tắt <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>):
-        bảng Groupchat Assist hiện ngay trên trang, góc phải dưới. Bấm lần nữa để ẩn. Ở trang khác, biểu tượng mở một
-        menu nhỏ: <b>🚀 Gửi nhiều chat Zalo</b> / <b>📢 Đăng nhiều group FB</b>.</p>
-      <p>Lần đầu, bảng có 3 thẻ giới thiệu ngắn (bấm <b class="ui">Đã hiểu</b>). Mỗi bước có nút <b>ⓘ</b> để xem gợi ý;
-        hướng dẫn đầy đủ nằm sẵn trong tiện ích: trên bảng bấm <b>⋯</b> → <b class="ui">Trợ giúp</b>.
-        Muốn thử trước mà không gửi gì: tick <b class="ui">Chạy thử (không gửi)</b> ở bước xác nhận.</p>
-      <img class="shot" src="img/3-extension-loaded-vi.png" alt="Thẻ tiện ích Groupchat Assist đã cài trong trang Tiện ích">
-    </div>
-  </section>
+  <details class="box" id="cap-nhat">
+    <summary>🔄 Cập nhật bản mới</summary>
+    <div class="flow"><span>⬇ Tải bộ cài</span>→<span>Giải nén, chạy <code>Cai dat.bat</code></span>→<span>↻ trong <code>chrome://extensions</code></span>→<span>F5 trang Zalo / FB</span></div>
+  </details>
 
-  <section class="card" id="cap-nhat">
-    <div class="num">8</div>
-    <div class="body">
-      <h2>Tải bản mới / cập nhật</h2>
-      <p>Bản mới nhất luôn ở link này (link không đổi):</p>
-      <a class="dl" href="https://github.com/akipham15/groupchat-assist-releases/releases/latest/download/GroupchatAssist-Setup.zip">⬇ Tải GroupchatAssist-Setup.zip</a>
-      <p><code>https://github.com/akipham15/groupchat-assist-releases/releases/latest/download/GroupchatAssist-Setup.zip</code></p>
-      <p>Cách cập nhật (không cần cài lại từ đầu):</p>
-      <ol>
-        <li>Tải file zip mới, <b>giải nén</b>, bấm đúp <code>Cai dat.bat</code> của bản mới
-          (nó ghi đè vào đúng thư mục cũ).</li>
-        <li>Mở <code>chrome://extensions</code>, bấm nút <b>tải lại ↻</b> <span class="en">(Reload)</span>
-          trên thẻ Groupchat Assist (ô đỏ số 8 trong ảnh).</li>
-        <li>Tải lại (F5) các trang Zalo / Facebook đang mở.</li>
-      </ol>
-      <div class="note">Đừng xoá thư mục <code>%LOCALAPPDATA%\GroupchatAssist</code> — Chrome chạy tiện ích từ đó.
-        Thư mục giải nén từ zip thì xoá thoải mái sau khi cài xong.</div>
-    </div>
-  </section>
+  <details class="box">
+    <summary>🛠 Gặp lỗi?</summary>
+    <ul class="faq">
+      <li><b>Không thấy nút “Tải tiện ích đã giải nén”</b><span>Chưa bật chế độ nhà phát triển (bước 3).</span></li>
+      <li><b>“Manifest file is missing”</b><span>Chọn nhầm thư mục. Đường dẫn đúng: <code>%LOCALAPPDATA%\GroupchatAssist\extension</code></span></li>
+      <li><b>Cửa sổ đen báo đang chạy trong file zip</b><span>Chưa giải nén, làm lại bước 1.</span></li>
+      <li><b>Chrome cảnh báo tiện ích nhà phát triển</b><span>Bình thường, bấm Giữ lại / Đóng. Đừng bấm Tắt.</span></li>
+      <li><b>Bấm G không thấy gì</b><span>F5 trang Zalo / Facebook rồi bấm lại.</span></li>
+      <li><b>Đừng xoá</b><span><code>%LOCALAPPDATA%\GroupchatAssist</code>: Chrome chạy tiện ích từ đó.</span></li>
+    </ul>
+  </details>
 
-  <section class="card">
-    <div class="num">9</div>
-    <div class="body">
-      <h2>Xử lý sự cố</h2>
-      <dl class="trouble">
-        <dt>Không thấy nút “Tải tiện ích đã giải nén” (Load unpacked)</dt>
-        <dd>Bạn chưa bật <b class="ui">Chế độ dành cho nhà phát triển</b> <span class="en">(Developer mode)</span> — xem bước 4.</dd>
-
-        <dt>Chrome hiện cảnh báo về tiện ích ở chế độ nhà phát triển</dt>
-        <dd>Đây là cảnh báo bình thường với tiện ích tự cài. Bấm <b>Giữ lại</b> / <b>Đóng</b> <span class="en">(Keep / Close)</span>.
-          Đừng bấm “Tắt” hay “Xoá”.</dd>
-
-        <dt>Lỗi “Manifest file is missing or unreadable” (Thiếu tệp kê khai)</dt>
-        <dd>Bạn chọn nhầm thư mục. Làm lại bước 5–6 và chọn đúng thư mục <code>extension</code>
-          (bên trong có <code>manifest.json</code>).</dd>
-
-        <dt>Cửa sổ đen báo “dang chay file nay ngay TRONG file zip”</dt>
-        <dd>Bạn chưa giải nén. Đóng cửa sổ, làm lại bước 1.</dd>
-
-        <dt>Chrome mở ra nhưng không vào trang Tiện ích</dt>
-        <dd>Bình thường — Chrome có thể chặn mở trang này tự động. Gõ <code>chrome://extensions</code> vào ô địa chỉ (bước 3).</dd>
-
-        <dt>Bấm vào biểu tượng G mà không có gì xảy ra</dt>
-        <dd>Tải lại (F5) trang Zalo Web / Facebook rồi thử lại. Bảng chỉ có trên <code>chat.zalo.me</code> và các trang
-          <code>facebook.com/groups/...</code>; ở trang khác, biểu tượng mở một menu nhỏ để chuyển sang Zalo / Facebook.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <footer>Groupchat Assist @VERSION@ · Trang này mở được khi không có mạng.</footer>
+  <footer>Groupchat Assist 0.6.8</footer>
 </main>
 </body>
 </html>
